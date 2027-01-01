@@ -100,7 +100,7 @@ npm run cover        # redraws docs/cover.png
 Set `<Version>` in the `.csproj`, commit, and push a matching tag:
 
 ```sh
-git tag v1.3.0.0 && git push origin v1.3.0.0
+git tag v1.3.1.0 && git push origin v1.3.1.0
 ```
 
 The *Release* workflow tests, builds, publishes the ZIP file and adds the version to `manifest.json`.

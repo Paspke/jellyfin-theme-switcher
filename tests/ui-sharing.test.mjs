@@ -41,6 +41,29 @@ test('the dashboard is never themed', async () => {
     assert.equal(await page.locator('.lnkThemeSwitcher').count(), 0);
 });
 
+test('typing never triggers shortcuts of other plugins', async () => {
+    await open({ user: 'admin' });
+    // Like Jellyfin Enhanced: listens first, and only sees the shielded host instead of the text field.
+    await page.evaluate(() => document.addEventListener('keydown', () => {
+        if (!['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) location.hash = '#/home';
+    }, true));
+    const type = async () => {
+        await page.getByRole('button', { name: 'Theme hinzufügen' }).click();
+        for (const label of ['Name', 'CSS']) {
+            await page.getByLabel(label, { exact: true }).pressSequentially('Dd /');
+            assert.equal(await page.getByLabel(label, { exact: true }).inputValue(), 'Dd /');
+        }
+    };
+    await openPanel();
+    await type();
+    assert.match(page.url(), /mypreferencesmenu/);
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
+    await page.goto(`${server.url}/web/#/configurationpage?name=ThemeSwitcher`);
+    await type();
+    assert.match(page.url(), /configurationpage/);
+});
+
 test('works on a phone and with arrow keys', async () => {
     await addUser(server, 'jana');
     await open({ user: 'jana', viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });

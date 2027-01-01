@@ -811,6 +811,16 @@
         root.replaceChildren(el('style', { textContent: STYLES }), ...children);
     }
 
+    // Shortcuts of Jellyfin and other plugins must not react to typing in a shadow root: they only see its host,
+    // not the text field. Some listen before the event gets there, so it is stopped at the very first stop.
+    const keyHandlers = new WeakMap();
+    [ 'keydown', 'keyup', 'keypress' ].forEach(function (type) {
+        window.addEventListener(type, function (e) {
+            const host = e.composedPath().find(function (node) { return keyHandlers.has(node); });
+            if (host) keyHandlers.get(host)(e);
+        }, true);
+    });
+
     function openPanel() {
         if (document.querySelector('#themeSwitcherPanel')) return;
         const opener = document.activeElement;
@@ -836,7 +846,9 @@
         dialog.addEventListener('click', function (e) {
             if (e.target === dialog) close();
         });
-        dialog.addEventListener('keydown', function (e) {
+        keyHandlers.set(host, function (e) {
+            e.stopImmediatePropagation();
+            if (e.type !== 'keydown') return;
             const target = e.composedPath()[0];
             if (e.key === 'Enter' && (target.type === 'radio' || target.type === 'checkbox')) {
                 e.preventDefault();
@@ -853,10 +865,6 @@
             e.preventDefault();
             if (next) next.focus();
         });
-        // Jellyfin's own shortcuts must not react to typing in here.
-        [ 'keydown', 'keyup', 'keypress' ].forEach(function (type) {
-            host.addEventListener(type, function (e) { e.stopPropagation(); });
-        });
 
         createRoot(host, [ dialog ]);
         // Next to the body, not in it: a theme that hides the body must not hide the way to switch it off.
@@ -870,6 +878,10 @@
             const view = el('div', { className: 'view' });
             createRoot(host, [ view ]);
             createManager(view, true, null);
+            keyHandlers.set(host, function (e) {
+                const target = e.composedPath()[0];
+                if (target.tagName === 'TEXTAREA' || target.type === 'text') e.stopImmediatePropagation();
+            });
         }
     };
 
