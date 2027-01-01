@@ -130,8 +130,9 @@ async function captureSettings() {
     await addViewer('demo', THEMES.elegantfin);
     const page = await signIn('demo', { width: 1440, height: 900 });
     await page.waitForTimeout(1500);
-    await page.goto(`${server.url}/web/#/mypreferencesmenu`);
-    await page.locator('.lnkThemeSwitcher').click();
+    await page.goto(`${server.url}/web/#/home`);
+    await page.locator('[aria-controls="app-user-menu"]').click();
+    await page.locator('#app-user-menu .lnkThemeSwitcher').click();
     await page.waitForTimeout(4000);
     await save(page, 'settings');
     await page.context().close();

@@ -2,11 +2,11 @@
 
 [English](README.md) · **Deutsch**
 
-Ein Jellyfin-Plugin zum Speichern von CSS-Themes und zum Wechseln in den Nutzereinstellungen, ohne jedes Mal das CSS im Dashboard auszutauschen.
+Ein Jellyfin-Plugin zum Speichern von CSS-Themes und zum Wechseln im Benutzermenü, ohne jedes Mal das CSS im Dashboard auszutauschen.
 
-![Theme-Auswahl in den Jellyfin-Einstellungen](docs/settings.jpg)
+![Theme-Auswahl in Jellyfin](docs/settings.jpg)
 
-- **Wechseln per Klick.** Jeder Nutzer wählt sein Theme unter *Einstellungen > Themes*. Die Auswahl gilt für das ganze Konto.
+- **Wechseln per Klick.** Jeder Nutzer wählt sein Theme im Menü hinter dem Profilbild unter *Themes*. Die Auswahl gilt für das ganze Konto.
 - **Vom Admin bereitgestellt.** Themes, die du im Dashboard anlegst, stehen allen Nutzern zur Verfügung.
 - **Eigene Themes.** Nutzer können private Themes speichern, die sonst niemand sieht.
 - **Zusätze.** Farbvarianten und Erweiterungen schaltet jeder Nutzer selbst an und ab.
@@ -41,7 +41,7 @@ Für Jellyfin 12, getestet mit 12.0 und 12.4. Die Oberfläche gibt es auf Deutsc
 
 ![Themes im Dashboard](docs/dashboard.jpg)
 
-**Als Nutzer:** *Einstellungen > Themes* öffnen und eins auswählen. *Theme hinzufügen* speichert ein Theme nur für dich.
+**Als Nutzer:** oben rechts auf das Profilbild klicken, *Themes* öffnen und eins auswählen. In der TV-Ansicht und den älteren Ansichten gibt es dieses Menü nicht, dort steht es unter *Einstellungen > Themes*. *Theme hinzufügen* speichert ein Theme nur für dich.
 
 <details>
 <summary>Der Theme-Editor mit Zusätzen</summary>
@@ -100,7 +100,7 @@ npm run cover        # zeichnet docs/cover.png neu
 `<Version>` in der `.csproj` setzen, committen und einen passenden Tag pushen:
 
 ```sh
-git tag v1.3.1.0 && git push origin v1.3.1.0
+git tag v1.4.0.0 && git push origin v1.4.0.0
 ```
 
 Der Workflow *Release* testet, baut, veröffentlicht die ZIP-Datei und trägt die Version in `manifest.json` ein.

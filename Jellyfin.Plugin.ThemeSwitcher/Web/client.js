@@ -19,7 +19,7 @@
             shared: 'Provided by the server',
             own: 'My themes',
             sharedAdmin: 'Themes for all users',
-            adminHelp: 'Every user can pick these themes in their settings under "Themes". They are not visible in the dashboard itself.',
+            adminHelp: 'Every user can pick these themes in the user menu under "Themes". They are not visible in the dashboard itself.',
             adminEmpty: 'No shared themes yet.',
             add: 'Add theme',
             edit: 'Edit',
@@ -73,7 +73,7 @@
             shared: 'Vom Server bereitgestellt',
             own: 'Meine Themes',
             sharedAdmin: 'Themes für alle Nutzer',
-            adminHelp: 'Jeder Nutzer kann diese Themes in seinen Einstellungen unter „Themes“ auswählen. Im Dashboard selbst sind sie nicht sichtbar.',
+            adminHelp: 'Jeder Nutzer kann diese Themes im Benutzermenü unter „Themes“ auswählen. Im Dashboard selbst sind sie nicht sichtbar.',
             adminEmpty: 'Noch keine freigegebenen Themes.',
             add: 'Theme hinzufügen',
             edit: 'Bearbeiten',
@@ -300,9 +300,40 @@
         }
         render();
         updateCustomCss();
-        addSettingsEntry();
+        if (document.querySelector('#app-user-menu')) addMenuEntry();
+        else addSettingsEntry();
     }
 
+    const PALETTE = 'M12 2C6.49 2 2 6.49 2 12s4.49 10 10 10c1.38 0 2.5-1.12 2.5-2.5 0-.61-.23-1.2-.64-1.67-.08-.1-.13-.21-.13-.33 0-.28.22-.5.5-.5H16c3.31 0 6-2.69 6-6 0-4.96-4.49-9-10-9'
+        + 'm5.5 11c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5m-3-4c-.83 0-1.5-.67-1.5-1.5S13.67 6 14.5 6s1.5.67 1.5 1.5S15.33 9 14.5 9'
+        + 'M5 11.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5S7.33 13 6.5 13 5 12.33 5 11.5m6-4c0 .83-.67 1.5-1.5 1.5S8 8.33 8 7.5 8.67 6 9.5 6s1.5.67 1.5 1.5';
+
+    /** The menu behind the user's picture. Not in the dashboard, where a theme would not be visible. */
+    function addMenuEntry() {
+        const menu = document.querySelector('#app-user-menu');
+        const settings = menu.querySelector('a[href^="#/mypreferencesmenu"]');
+        if (!settings || isAdminArea() || menu.querySelector('.lnkThemeSwitcher')) return;
+
+        const entry = settings.cloneNode(true);
+        entry.classList.remove('Mui-focusVisible');
+        entry.classList.add('lnkThemeSwitcher');
+        entry.setAttribute('href', '#');
+        entry.setAttribute('tabindex', '-1');
+        const icon = entry.querySelector('svg');
+        icon.setAttribute('data-testid', 'PaletteIcon');
+        icon.innerHTML = '<path d="' + PALETTE + '"></path>';
+        entry.querySelector('.MuiListItemText-primary').textContent = t('title');
+        entry.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            menu.querySelector('.MuiBackdrop-root').click();
+            // An open menu would take the focus back.
+            setTimeout(openPanel);
+        });
+        settings.after(entry);
+    }
+
+    /** For the TV layout and the older layouts, which do not have that menu. */
     function addSettingsEntry() {
         const page = document.querySelector('#myPreferencesMenuPage');
         const display = page && page.querySelector('.lnkDisplayPreferences');
@@ -829,7 +860,7 @@
         const view = el('div', { className: 'view' });
         const dialog = el('dialog', { 'aria-label': t('title') }, [ view ]);
 
-        // The back button closes the panel instead of leaving the settings.
+        // The back button closes the panel instead of leaving the page.
         const close = function () { history.back(); };
         history.pushState(history.state, '');
         window.addEventListener('popstate', function () {
@@ -889,7 +920,10 @@
 
     render();
     // Runs before the browser paints, so neither the custom CSS nor the missing entry is ever visible.
-    new MutationObserver(onPageChange).observe(document.querySelector('#reactRoot') || document.body, { childList: true, subtree: true, characterData: true });
+    const observer = new MutationObserver(onPageChange);
+    observer.observe(document.querySelector('#reactRoot'), { childList: true, subtree: true, characterData: true });
+    // The user menu is added next to it.
+    observer.observe(document.body, { childList: true });
     window.addEventListener('hashchange', onPageChange);
     window.addEventListener('popstate', onPageChange);
     document.addEventListener('visibilitychange', function () {

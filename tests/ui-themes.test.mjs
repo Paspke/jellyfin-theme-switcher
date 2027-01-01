@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLUE, GREEN, LINK, RED, addTheme, expectOutline, open, openPanel, page, server, signIn } from './browser.mjs';
+import { BLUE, GREEN, LINK, RED, addTheme, clickEntry, expectOutline, open, openPanel, page, server, signIn } from './browser.mjs';
 import { addUser, request } from './server.mjs';
 
 test('server CSS is off with a theme and back on without one', async () => {
@@ -84,7 +84,7 @@ test('a theme that hides the whole page can be undone', async () => {
     // The panel itself is out of reach for themes.
     assert.equal(await page.getByLabel('Server-Standard').isVisible(), true);
     await page.goto(`${server.url}/web/?theme=off#/mypreferencesmenu`);
-    await page.locator('.lnkThemeSwitcher').click();
+    await clickEntry();
     const saved = page.waitForResponse(r => r.url().endsWith('/ThemeSwitcher/Active') && r.request().method() === 'POST');
     await page.getByLabel('Server-Standard').check();
     await saved;
@@ -125,7 +125,7 @@ test('plain Jellyfin switches the server CSS off without a theme', async () => {
     await page.getByLabel('Jellyfin ohne Theme').check();
     await expectOutline('none');
     await page.reload();
-    await page.locator('.lnkThemeSwitcher').click();
+    await clickEntry();
     assert.equal(await page.getByLabel('Jellyfin ohne Theme').isChecked(), true);
     await expectOutline('none');
 });

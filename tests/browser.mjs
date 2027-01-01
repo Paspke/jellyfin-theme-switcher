@@ -64,9 +64,15 @@ export async function signIn(user) {
     await page.waitForURL(/#\/home/);
 }
 
+/** Opens the theme selection from the menu behind the user's picture. */
+export async function clickEntry() {
+    await page.locator('[aria-controls="app-user-menu"]').click();
+    await page.locator('#app-user-menu .lnkThemeSwitcher').click();
+}
+
 export async function openPanel() {
     await page.goto(`${server.url}/web/#/mypreferencesmenu`);
-    await page.locator('.lnkThemeSwitcher').click();
+    await clickEntry();
     await page.getByRole('dialog').getByRole('button', { name: 'Theme hinzufügen' }).waitFor();
 }
 

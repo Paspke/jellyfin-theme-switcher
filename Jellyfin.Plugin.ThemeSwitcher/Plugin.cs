@@ -24,7 +24,7 @@ public class Plugin : BasePlugin<BasePluginConfiguration>, IHasWebPages
     public override string Name => "Theme Switcher";
 
     /// <inheritdoc />
-    public override string Description => "Save CSS themes, switch between them in the user settings and share them with all users.";
+    public override string Description => "Save CSS themes, switch between them in the user menu and share them with all users.";
 
     /// <inheritdoc />
     public override Guid Id => Guid.Parse("68faa00b-bdd3-4e99-8b6a-c3ca9c3f3a7d");

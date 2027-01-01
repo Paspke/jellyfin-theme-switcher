@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BLUE, GREEN, LINK, RED, addTheme, context, expectOutline, open, openPanel, page, server, signIn } from './browser.mjs';
+import { BLUE, GREEN, LINK, RED, addTheme, clickEntry, context, expectOutline, open, openPanel, page, server, signIn } from './browser.mjs';
 import { addUser, request } from './server.mjs';
 
 test('admin shares a theme, a user picks it, and it follows the account', async () => {
@@ -32,11 +32,51 @@ test('the dashboard is never themed', async () => {
     await expectOutline(BLUE);
     await page.goto(`${server.url}/web/#/dashboard`);
     await expectOutline('none');
+    await page.locator('#app-user-menu').waitFor({ state: 'attached' });
+    assert.equal(await page.locator('.lnkThemeSwitcher').count(), 0);
     await page.goto(`${server.url}/web/#/home`);
     await expectOutline(BLUE);
-    // The entry is only in the own settings.
+});
+
+test('the user menu has the entry and works with the keyboard', async () => {
+    await addUser(server, 'rosa');
+    await open({ user: 'rosa' });
+    const avatar = page.locator('[aria-controls="app-user-menu"]');
+    await avatar.focus();
+    await page.keyboard.press('Enter');
+    const entries = page.locator('#app-user-menu [role=menuitem]');
+    await entries.first().waitFor();
+    assert.deepEqual((await entries.allInnerTexts()).filter(text => text !== 'Jellyfin Enhanced').slice(0, 3), ['Profil', 'Einstellungen', 'Themes']);
+    for (let i = 0; i < 5 && await page.evaluate(() => document.activeElement.innerText) !== 'Themes'; i++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.getByLabel('Server-Standard').waitFor();
+    await page.locator('#app-user-menu').waitFor({ state: 'hidden' });
+    // The closing menu must not take the focus away.
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'themeSwitcherPanel');
+    await page.keyboard.press('Escape');
+    await page.getByRole('dialog').waitFor({ state: 'detached' });
+    assert.match(page.url(), /#\/home/);
+    assert.equal(await avatar.evaluate(element => element === document.activeElement), true);
+    await page.goto(`${server.url}/web/#/mypreferencesmenu`);
+    await page.locator('.lnkDisplayPreferences').waitFor();
+    assert.equal(await page.locator('#myPreferencesMenuPage .lnkThemeSwitcher').count(), 0);
+});
+
+test('layouts without a user menu have the entry in the settings', async () => {
+    await open({ user: 'admin' });
+    for (const layout of ['tv', 'desktop-legacy']) {
+        await page.evaluate(layout => localStorage.setItem('layout', layout), layout);
+        await page.goto(`${server.url}/web/#/mypreferencesmenu`);
+        await page.reload();
+        await page.locator('#myPreferencesMenuPage .lnkThemeSwitcher').click();
+        await page.getByRole('dialog').getByRole('button', { name: 'Theme hinzufügen' }).waitFor();
+        await page.keyboard.press('Escape');
+        await page.getByRole('dialog').waitFor({ state: 'detached' });
+    }
+    // Admins can open other users' settings. The entry is only in their own.
     const { body: users } = await request(server, server.admin, 'GET', '/Users');
-    await page.goto(`${server.url}/web/#/mypreferencesmenu?userId=${users.find(u => u.Name === 'anna').Id}`);
+    await page.goto(`${server.url}/web/#/mypreferencesmenu?userId=${users.find(u => u.Name === 'rosa').Id}`);
+    await page.reload();
     await page.locator('.lnkDisplayPreferences').waitFor();
     assert.equal(await page.locator('.lnkThemeSwitcher').count(), 0);
 });
@@ -123,7 +163,7 @@ test('admin adds an extra and a preview image, users switch the extra', async ()
     await expectOutline(GREEN);
     await page.reload();
     await expectOutline(GREEN);
-    await page.locator('.lnkThemeSwitcher').click();
+    await clickEntry();
     await page.getByLabel('Grüner Rahmen').uncheck();
     await expectOutline('none');
 });

@@ -2,11 +2,11 @@
 
 **English** · [Deutsch](README.de.md)
 
-A Jellyfin plugin for saving CSS themes and switching between them in the user settings. No more swapping custom CSS in the dashboard.
+A Jellyfin plugin for saving CSS themes and switching between them in the user menu. No more swapping custom CSS in the dashboard.
 
-![Theme selection in the Jellyfin user settings](docs/settings.jpg)
+![Theme selection in Jellyfin](docs/settings.jpg)
 
-- **One click to switch.** Every user picks a theme under *Settings > Themes*. The choice follows the account.
+- **One click to switch.** Every user picks a theme under *Themes* in the menu behind their picture. The choice follows the account.
 - **Provided by the admin.** Themes you add in the dashboard are available to all users.
 - **Own themes.** Users can save private themes that nobody else sees.
 - **Extras.** Color variants and add-ons that each user switches on or off.
@@ -41,7 +41,7 @@ Made for Jellyfin 12, tested with 12.0 and 12.4. The interface is available in E
 
 ![Themes in the dashboard](docs/dashboard.jpg)
 
-**As a user:** open *Settings > Themes* and pick one. *Add theme* saves a theme only for you.
+**As a user:** click your picture at the top right, open *Themes* and pick one. The TV layout and the older layouts do not have this menu, there it is under *Settings > Themes*. *Add theme* saves a theme only for you.
 
 <details>
 <summary>The theme editor with extras</summary>
@@ -100,7 +100,7 @@ npm run cover        # redraws docs/cover.png
 Set `<Version>` in the `.csproj`, commit, and push a matching tag:
 
 ```sh
-git tag v1.3.1.0 && git push origin v1.3.1.0
+git tag v1.4.0.0 && git push origin v1.4.0.0
 ```
 
 The *Release* workflow tests, builds, publishes the ZIP file and adds the version to `manifest.json`.

@@ -25,8 +25,8 @@ versions.unshift({
 writeFileSync('manifest.json', JSON.stringify([ {
     guid: /Guid\.Parse\("(.+?)"\)/.exec(plugin)[1],
     name: 'Theme Switcher',
-    overview: 'Save CSS themes and switch between them in the user settings.',
-    description: 'Users switch between CSS themes in their settings and save their own. Admins provide themes for all users. No more swapping custom CSS by hand.',
+    overview: 'Save CSS themes and switch between them in the user menu.',
+    description: 'Users switch between CSS themes in the user menu and save their own. Admins provide themes for all users. No more swapping custom CSS by hand.',
     owner: process.env.GITHUB_REPOSITORY_OWNER || 'local',
     category: 'General',
     imageUrl: `https://raw.githubusercontent.com/${process.env.GITHUB_REPOSITORY || 'Paspke/jellyfin-theme-switcher'}/main/docs/cover.png`,
