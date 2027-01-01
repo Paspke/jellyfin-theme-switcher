@@ -1,0 +1,40 @@
+name: Release
+
+# Pushing a tag like v1.0.0.0 builds the plugin, publishes it and adds it to manifest.json.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+
+  release:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: '10.0.x'
+      - name: Check that the tag matches the project version
+        run: grep -qF "<Version>${TAG#v}</Version>" Jellyfin.Plugin.ThemeSwitcher/Jellyfin.Plugin.ThemeSwitcher.csproj
+      - run: ./scripts/build.sh
+      - run: gh release create "$TAG" "dist/theme-switcher_${TAG#v}.zip" --generate-notes
+      - name: Update the plugin repository
+        run: |
+          node scripts/manifest.mjs \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/theme-switcher_${TAG#v}.zip" \
+            "https://github.com/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "Add $TAG to the plugin repository"
+          git push
