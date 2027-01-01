@@ -63,6 +63,23 @@ Für Jellyfin 12, getestet mit 12.0 und 12.4. Die Oberfläche gibt es auf Deutsc
 - **Daten:** Alles liegt in `plugins/configurations/Jellyfin.Plugin.ThemeSwitcher.json`. Wer Zugriff auf den Server hat, kann dort auch private Themes lesen.
 - **Technik:** Das Plugin ergänzt die `index.html` beim Ausliefern um ein Skript. Dateien von Jellyfin werden nicht verändert. Der Web-Client muss dafür von Jellyfin selbst ausgeliefert werden.
 
+## Für Theme-Autoren
+
+Die Theme-Auswahl ist vom CSS der Themes abgeschirmt, damit sich ein kaputtes Theme immer abschalten lässt. Farben und Schrift lassen sich trotzdem anpassen, und zwar über diese Variablen:
+
+```css
+:root {
+    --theme-switcher-background: #2e3440;
+    --theme-switcher-text: #d8dee9;
+    --theme-switcher-accent: #81a1c1;
+    --theme-switcher-accent-text: #14161c;
+    --theme-switcher-font: "JetBrains Mono", monospace;
+    --theme-switcher-scheme: dark; /* light bei hellen Themes */
+}
+```
+
+Alle sind freiwillig, ohne sie behält die Auswahl ihr eigenes Aussehen. Setze sie auf `:root`, und Hintergrund und Text immer zusammen, damit die Schrift lesbar bleibt.
+
 ## Entwicklung
 
 Voraussetzungen: Docker und Node.js. Das .NET-10-SDK ist optional.
@@ -83,7 +100,7 @@ npm run cover        # zeichnet docs/cover.png neu
 `<Version>` in der `.csproj` setzen, committen und einen passenden Tag pushen:
 
 ```sh
-git tag v1.2.1.0 && git push origin v1.2.1.0
+git tag v1.3.0.0 && git push origin v1.3.0.0
 ```
 
 Der Workflow *Release* testet, baut, veröffentlicht die ZIP-Datei und trägt die Version in `manifest.json` ein.

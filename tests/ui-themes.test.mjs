@@ -92,6 +92,31 @@ test('a theme that hides the whole page can be undone', async () => {
     await expectOutline(RED);
 });
 
+test('a theme colors the panel through variables and nothing else', async () => {
+    await addUser(server, 'pia');
+    await open({ user: 'pia' });
+    await openPanel();
+    const look = () => page.evaluate(() => {
+        const root = [...document.documentElement.children].find(element => element.shadowRoot).shadowRoot;
+        const { backgroundColor, color, colorScheme, fontFamily, width } = getComputedStyle(root.querySelector('dialog'));
+        return { backgroundColor, color, colorScheme, fontFamily, width, accent: getComputedStyle(root.querySelector('input')).accentColor };
+    });
+    const standard = await look();
+    assert.equal(standard.backgroundColor, 'rgb(29, 29, 31)');
+    await addTheme({ name: 'Ohne Variablen', css: 'dialog, * { background: red !important; color: red !important; font-family: serif !important; width: 50px !important; }' });
+    assert.deepEqual(await look(), standard);
+    const variables = { background: 'rgb(255, 252, 240)', text: 'rgb(16, 15, 15)', accent: 'rgb(32, 94, 166)', 'accent-text': 'rgb(255, 255, 0)', font: 'monospace', scheme: 'light' };
+    await addTheme({ name: 'Mit Variablen', css: `:root { ${Object.entries(variables).map(([ name, value ]) => `--theme-switcher-${name}: ${value};`).join(' ')} }` });
+    assert.deepEqual(await look(), { backgroundColor: variables.background, color: variables.text, colorScheme: 'light', fontFamily: 'monospace', width: standard.width, accent: variables.accent });
+    await page.getByRole('button', { name: 'Theme hinzufügen' }).click();
+    const save = await page.getByRole('button', { name: 'Speichern' }).evaluate(button => [ getComputedStyle(button).backgroundColor, getComputedStyle(button).color ]);
+    assert.deepEqual(save, [ variables.accent, variables['accent-text'] ]);
+    await page.getByRole('button', { name: 'Abbrechen' }).click();
+    await page.getByLabel('Server-Standard').check();
+    await expectOutline(RED);
+    assert.deepEqual(await look(), standard);
+});
+
 test('plain Jellyfin switches the server CSS off without a theme', async () => {
     await addUser(server, 'karl');
     await open({ user: 'karl' });

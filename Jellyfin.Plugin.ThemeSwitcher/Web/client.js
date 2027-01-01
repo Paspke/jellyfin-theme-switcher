@@ -409,13 +409,17 @@
 
     // ------------------------------------------------------------ interface
 
+    // Themes cannot reach into the panel, only these variables get through:
+    // --theme-switcher-background, -text, -accent, -accent-text, -font and -scheme (dark or light).
     const STYLES = `
         * { box-sizing: border-box; }
         dialog {
-            font: 16px/1.4 "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif;
+            font-size: 16px; line-height: 1.4;
+            font-family: var(--theme-switcher-font, "Noto Sans", "Noto Sans HK", "Noto Sans JP", "Noto Sans KR", "Noto Sans SC", "Noto Sans TC", sans-serif);
             position: fixed; inset: 0 0 0 auto; margin: 0; border: 0; padding: 0;
             width: 27rem; max-width: 100%; height: 100%; max-height: none;
-            background: #1d1d1f; color: #eee; color-scheme: dark;
+            background: var(--theme-switcher-background, #1d1d1f); color: var(--theme-switcher-text, #eee);
+            color-scheme: var(--theme-switcher-scheme, dark);
             box-shadow: 0 0 2rem rgba(0, 0, 0, .6);
         }
         dialog::backdrop { background: transparent; }
@@ -434,13 +438,13 @@
             object-fit: cover; object-position: top; background: rgba(128, 128, 128, .15); border-radius: .35rem;
         }
         label.choice { display: flex; align-items: center; gap: .75rem; cursor: pointer; }
-        input[type=radio], input[type=checkbox] { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; accent-color: #00a4dc; }
+        input[type=radio], input[type=checkbox] { width: 1.2rem; height: 1.2rem; margin: 0; flex: none; accent-color: var(--theme-switcher-accent, #00a4dc); }
         .options { padding: 0 0 .8rem 1.95rem; }
         .options[hidden] { display: none; }
         .options label { padding: .35rem 0; }
         details { margin-bottom: 1.1rem; }
         summary { cursor: pointer; padding: .4rem 0; }
-        summary:focus { outline: 2px solid #00a4dc; outline-offset: 2px; }
+        summary:focus { outline: 2px solid var(--theme-switcher-accent, #00a4dc); outline-offset: 2px; }
         details h2 { margin-top: .75rem; }
         fieldset { margin: 0 0 1rem; padding: 1rem; border: 1px solid rgba(128, 128, 128, .4); border-radius: .35rem; }
         fieldset textarea { min-height: 4.5rem; }
@@ -458,11 +462,11 @@
             background: rgba(128, 128, 128, .25); border: 0; border-radius: .25rem;
         }
         button:hover { background: rgba(128, 128, 128, .4); }
-        button.primary { background: #0078a3; color: #fff; }
-        button.primary:hover { background: #00688d; }
+        button.primary { background: var(--theme-switcher-accent, #0078a3); color: var(--theme-switcher-accent-text, #fff); }
+        button.primary:hover { box-shadow: inset 0 0 0 10rem rgba(0, 0, 0, .13); }
         button.danger { background: #b3261e; color: #fff; }
         button:disabled { opacity: .5; cursor: default; }
-        button:focus, input:focus, textarea:focus { outline: 2px solid #00a4dc; outline-offset: 2px; }
+        button:focus, input:focus, textarea:focus { outline: 2px solid var(--theme-switcher-accent, #00a4dc); outline-offset: 2px; }
         .actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; }
         .actions .end { margin-left: auto; }
         .message { min-height: 1.4em; margin: 1rem 0 0; }
