@@ -87,7 +87,7 @@ The *Release* workflow tests, builds, publishes the ZIP file and adds the versio
 
 ## Credits
 
-The screenshots show the [open movies of the Blender Foundation](https://studio.blender.org/films/), licensed under CC BY. The plugin cover uses the logos and library images of Omafin and Glassly, and the Figtree font (OFL). Movie data and artwork were loaded from [TMDB](https://www.themoviedb.org).
+The screenshots show the [open movies of the Blender Foundation](https://studio.blender.org/films/), licensed under CC BY. The plugin cover uses the colors and library images of Omafin and Glassly, and the Figtree font (OFL). Movie data and artwork were loaded from [TMDB](https://www.themoviedb.org).
 
 ## License
 

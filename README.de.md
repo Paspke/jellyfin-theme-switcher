@@ -87,7 +87,7 @@ Der Workflow *Release* testet, baut, veröffentlicht die ZIP-Datei und trägt di
 
 ## Dank
 
-Die Screenshots zeigen die [freien Filme der Blender Foundation](https://studio.blender.org/films/), lizenziert unter CC BY. Das Cover des Plugins nutzt Logos und Kachelbilder von Omafin und Glassly sowie die Schrift Figtree (OFL). Filmdaten und Bilder stammen von [TMDB](https://www.themoviedb.org).
+Die Screenshots zeigen die [freien Filme der Blender Foundation](https://studio.blender.org/films/), lizenziert unter CC BY. Das Cover des Plugins nutzt Farben und Kachelbilder von Omafin und Glassly sowie die Schrift Figtree (OFL). Filmdaten und Bilder stammen von [TMDB](https://www.themoviedb.org).
 
 ## Lizenz
 
