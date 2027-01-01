@@ -18,19 +18,22 @@ Für Jellyfin 12, getestet mit 12.0 und 12.4. Die Oberfläche gibt es auf Deutsc
 
 ## Installation
 
-**Von Hand**
-
-1. `npm run build` ausführen (siehe [Entwicklung](#entwicklung)).
-2. Den Ordner `dist/Theme Switcher_<Version>` in den Ordner `plugins` von Jellyfin kopieren. Im offiziellen Docker-Image ist das `/config/plugins`.
-3. Jellyfin neu starten und die Seite im Browser neu laden.
-
 **Über den Jellyfin-Katalog**
 
-Das funktioniert, sobald dieses Repository öffentlich ist und eine erste [Version](#veröffentlichen) hat. Diese Adresse im Dashboard als Plugin-Repository hinzufügen, „Theme Switcher“ installieren und Jellyfin neu starten.
+1. *Dashboard > Plugins > Repositories verwalten* öffnen und diese Adresse hinzufügen:
 
-```
-https://raw.githubusercontent.com/Paspke/jellyfin-theme-switcher/main/manifest.json
-```
+   ```
+   https://raw.githubusercontent.com/Paspke/jellyfin-theme-switcher/main/manifest.json
+   ```
+
+2. „Theme Switcher“ in der Plugin-Liste installieren.
+3. Jellyfin neu starten und die Seite im Browser neu laden.
+
+**Von Hand**
+
+1. Die ZIP-Datei der [neuesten Version](https://github.com/Paspke/jellyfin-theme-switcher/releases/latest) herunterladen.
+2. In einen neuen Ordner `Theme Switcher` im Ordner `plugins` von Jellyfin entpacken. Im offiziellen Docker-Image ist das `/config/plugins`.
+3. Jellyfin neu starten und die Seite im Browser neu laden.
 
 ## Benutzung
 
