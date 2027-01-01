@@ -16,59 +16,6 @@ Ein Jellyfin-Plugin zum Speichern von CSS-Themes und zum Wechseln in den Nutzere
 
 Für Jellyfin 12, getestet mit 12.0 und 12.4. Die Oberfläche gibt es auf Deutsch und Englisch.
 
-## Beispiel-Themes
-
-Dieselbe Seite in neun Themes, jeweils mit diesem Plugin ausgewählt.
-
-| **[Omafin Gruvbox](https://github.com/Paspke/omafin)** | **[Omafin Tokyo Night](https://github.com/Paspke/omafin)** |
-|---|---|
-| ![Omafin Gruvbox: Startseite](docs/themes/omafin-gruvbox.jpg) | ![Omafin Tokyo Night: Startseite](docs/themes/omafin-tokyo-night.jpg) |
-| **[Glassly](https://github.com/Paspke/glassly)** | **[ElegantFin](https://github.com/lscambo13/ElegantFin)** |
-| ![Glassly: Startseite](docs/themes/glassly.jpg) | ![ElegantFin: Startseite](docs/themes/elegantfin.jpg) |
-| **[Abyss](https://github.com/AumGupta/abyss-jellyfin)** | **[Jellyfish](https://github.com/n00bcodr/Jellyfish)** |
-| ![Abyss: Startseite](docs/themes/abyss.jpg) | ![Jellyfish: Startseite](docs/themes/jellyfish.jpg) |
-| **[NeutralFin](https://github.com/KartoffelChipss/NeutralFin)** | **[Netflin](https://github.com/ahza-code/Netflin)** |
-| ![NeutralFin: Startseite](docs/themes/neutralfin.jpg) | ![Netflin: Startseite](docs/themes/netflin.jpg) |
-| **[Catppuccin Mocha](https://github.com/catppuccin/jellyfin)** | |
-| ![Catppuccin Mocha: Startseite](docs/themes/catppuccin.jpg) | |
-
-Die Import-Links dieser Themes, einzeln ins Plugin einzufügen:
-
-```css
-/* Omafin Gruvbox */
-@import url("https://cdn.jsdelivr.net/gh/Paspke/omafin@v1.0.0/themes/gruvbox/omafin-gruvbox.css");
-
-/* Omafin Tokyo Night */
-@import url("https://cdn.jsdelivr.net/gh/Paspke/omafin@v1.0.0/themes/tokyo-night/omafin-tokyo-night.css");
-
-/* Glassly */
-@import url("https://cdn.jsdelivr.net/gh/Paspke/glassly@main/theme/glassly.css");
-
-/* ElegantFin */
-@import url("https://cdn.jsdelivr.net/gh/lscambo13/ElegantFin@main/Theme/ElegantFin-jellyfin-theme-build-latest-minified.css");
-
-/* Abyss */
-@import url("https://cdn.jsdelivr.net/gh/AumGupta/abyss-jellyfin@main/abyss.css");
-
-/* Jellyfish */
-@import url("https://cdn.jsdelivr.net/gh/n00bcodr/jellyfish@main/theme.css");
-
-/* NeutralFin */
-@import url("https://cdn.jsdelivr.net/gh/KartoffelChipss/NeutralFin@latest/theme/neutralfin-minified.css");
-
-/* Netflin */
-@import url("https://cdn.jsdelivr.net/gh/ahza-code/Netflin@latest/Theme/Netflin.min.css");
-
-/* ElegantFin: Layout für Jellyfin 12 (Zusatz) */
-@import url("https://cdn.jsdelivr.net/gh/mihaif7/elegantfin-jf12@main/Theme/ElegantFin-jf12-modern-latest.css");
-
-/* Catppuccin Mocha: zwei Zeilen, beide einfügen */
-@import url("https://jellyfin.catppuccin.com/theme.css");
-@import url("https://jellyfin.catppuccin.com/catppuccin-mocha.css");
-```
-
-Die Themes gehören ihren Autoren. Weitere Varianten und Optionen stehen auf deren Seiten.
-
 ## Installation
 
 **Von Hand**

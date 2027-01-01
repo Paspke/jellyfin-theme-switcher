@@ -3,3 +3,5 @@ obj/
 dist/
 node_modules/
 .DS_Store
+# Only needed while the screenshots are being made
+docs/themes/
